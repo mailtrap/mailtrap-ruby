@@ -18,10 +18,11 @@ module Mailtrap
       customvariables
       contenttype
       replyto
-      templateuuid
-      templatevariables
     ].freeze
     private_constant :SPECIAL_HEADERS
+
+    TEMPLATE_HEADERS = %w[template-uuid template-variables].freeze
+    private_constant :TEMPLATE_HEADERS
 
     # ActionMailer adds these headers by calling `Mail::Message#encoded`,
     # as if the message is to be delivered via SMTP.
@@ -234,7 +235,10 @@ module Mailtrap
       def prepare_headers(message)
         message
           .header_fields
-          .reject { |header| HEADERS_TO_REMOVE.include?(header.name.downcase.delete('-')) }
+          .reject do |header|
+            name = header.name.downcase
+            TEMPLATE_HEADERS.include?(name) || HEADERS_TO_REMOVE.include?(name.delete('-'))
+          end
           .to_h { |header| [header.name, header.value] }
           .compact
       end
