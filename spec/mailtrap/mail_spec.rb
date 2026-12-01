@@ -156,12 +156,15 @@ RSpec.describe Mailtrap::Mail do
       let(:message_params) do
         super().merge(
           template_uuid: 'c0746b78-f422-46ce-bce5-6f52ad5aab7f',
-          template_variables: { first_name: 'John' }
+          template_variables: { first_name: 'John' },
+          'Templateuuid' => 'custom UUID',
+          'Templatevariables' => 'custom variables'
         )
       end
 
       its(:template_uuid) { is_expected.to eq('c0746b78-f422-46ce-bce5-6f52ad5aab7f') }
       its(:template_variables) { is_expected.to eq('first_name' => 'John') }
+      its(:headers) { is_expected.to be_empty }
     end
 
     %w[from to cc bcc reply-to].each do |header|

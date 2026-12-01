@@ -16,6 +16,8 @@ module Mailtrap
       subject
       category
       customvariables
+      templateuuid
+      templatevariables
       contenttype
       replyto
     ].freeze
