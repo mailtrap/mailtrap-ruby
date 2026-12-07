@@ -1,3 +1,27 @@
+## [2.21.0] - 2026-12-07
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Changes
+* Add rejected_at to the thread message delivery by @piobeny in https://github.com/mailtrap/mailtrap-ruby/pull/143
+* Update vulnerable dev dependencies and restrict CI token permissions by @izikaj in https://github.com/mailtrap/mailtrap-ruby/pull/145
+* Require Ruby 3.2 or later by @izikaj in https://github.com/mailtrap/mailtrap-ruby/pull/147
+* Pin actions/checkout and ruby/setup-ruby to commit SHAs by @izikaj in https://github.com/mailtrap/mailtrap-ruby/pull/148
+* fix: don't send ActionMailer template fields as custom headers by @pcbeingused33 in https://github.com/mailtrap/mailtrap-ruby/pull/149
+* Add Subscription Topics and topic fields on campaigns, contacts, imports, suppressions, email logs and webhooks by @Rabsztok in https://github.com/mailtrap/mailtrap-ruby/pull/144
+### Dependencies
+* Bump actions/checkout from 4 to 7 in the actions group by @dependabot[bot] in https://github.com/mailtrap/mailtrap-ruby/pull/146
+* Bump the minor-and-patch group with 7 updates by @dependabot[bot] in https://github.com/mailtrap/mailtrap-ruby/pull/150
+* Bump rdoc from 7.1.0 to 8.1.0 by @dependabot[bot] in https://github.com/mailtrap/mailtrap-ruby/pull/151
+* Bump the minor-and-patch group with 2 updates by @dependabot[bot] in https://github.com/mailtrap/mailtrap-ruby/pull/153
+* Bump rubygems/configure-rubygems-credentials from 2.1.0 to 2.2.0 in the actions group by @dependabot[bot] in https://github.com/mailtrap/mailtrap-ruby/pull/152
+
+## New Contributors
+* @pcbeingused33 made their first contribution in https://github.com/mailtrap/mailtrap-ruby/pull/149
+
+**Full Changelog**: https://github.com/mailtrap/mailtrap-ruby/compare/v2.20.1...v2.21.0
+
 ## [2.20.1] - 2026-11-12
 
 ## What's Changed
