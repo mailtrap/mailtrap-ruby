@@ -198,7 +198,7 @@ Inbound Email:
 
 Contact management:
 
-- Contacts CRUD & Listing – [`contacts_api.rb`](examples/contacts_api.rb)
+- Contacts CRUD & Listing (filter by list, segment, status or email) – [`contacts_api.rb`](examples/contacts_api.rb)
 
 Email marketing:
 
