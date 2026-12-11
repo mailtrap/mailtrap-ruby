@@ -1,0 +1,24 @@
+README.md
+  h_68ae9308e52348 201
+examples/contacts_api.rb
+  h_68ae9308e52348 85-107
+lib/mailtrap/contact.rb
+  h_68ae9308e52348 38-49
+lib/mailtrap/contacts_api.rb
+  h_68ae9308e52348 13-34
+spec/mailtrap/contact_spec.rb
+  h_68ae9308e52348 40-49
+spec/mailtrap/contacts_api_spec.rb
+  h_68ae9308e52348 11-123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e56c9db12eef425e51a9ba7f73bdf86a14feed4d",
+  "prompts": {},
+  "humans": {
+    "h_68ae9308e52348": {
+      "author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  }
+}
