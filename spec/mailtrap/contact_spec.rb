@@ -37,4 +37,14 @@ RSpec.describe Mailtrap::Contact do
       it { is_expected.not_to be_newly_created }
     end
   end
+
+  describe Mailtrap::ContactsListResponse do
+    subject(:response) { described_class.new(data: [contact], pagination: { next_token: 'WzE3NDI5MDY5OTkxMjNd' }) }
+
+    let(:contact) { Mailtrap::Contact.new(id: '123') }
+
+    it 'exposes the page and its pagination' do
+      expect(response).to have_attributes(data: [contact], pagination: { next_token: 'WzE3NDI5MDY5OTkxMjNd' })
+    end
+  end
 end

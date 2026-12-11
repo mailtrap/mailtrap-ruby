@@ -82,6 +82,29 @@ contact = contacts.get(contact.id)
 #      created_at=1721212345,
 #      updated_at=1721212345>
 
+# List contacts (cursor pagination, 25 per page by default)
+contacts.list
+# => #<struct Mailtrap::ContactsListResponse
+#      data=[#<struct Mailtrap::Contact id="018dd5e3-f6d2-7c00-8f9b-e5c3f2d8a132", email="test@example.com", ...>],
+#      pagination={:token=>nil, :prev_token=>nil, :next_token=>"WzE3NDI5MDY5OTkxMjMsIjAxOGRk...", ...}>
+
+# Filter by contact list (list_id), contact segment (segment_id, see contact_segments_api.rb), status
+# or a part of the email; a contact must match every filter given
+page = contacts.list(segment_id: 12, status: 'subscribed', per_page: 10)
+page.data
+# => [#<struct Mailtrap::Contact
+#      id="018dd5e3-f6d2-7c00-8f9b-e5c3f2d8a132",
+#      email="test@example.com",
+#      fields={ "nickname" => "John Doe" },
+#      list_ids=[1],
+#      status="subscribed",
+#      created_at=1742820600230,
+#      updated_at=1742820600230>]
+
+# Get the next page: pass next_token back as token, with the same filters; it is nil on the last page
+next_token = page.pagination[:next_token]
+contacts.list(segment_id: 12, status: 'subscribed', per_page: 10, token: next_token) if next_token
+
 # Update contact using id
 updated_contact = contacts.upsert(
   contact.id,
