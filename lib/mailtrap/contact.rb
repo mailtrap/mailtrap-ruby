@@ -35,4 +35,16 @@ module Mailtrap
       @action != 'updated'
     end
   end
+
+  # Response from listing contacts (paginated)
+  # @attr_reader data [Array<Contact>] Page of contacts
+  # @attr_reader pagination [Hash] Cursor pagination metadata
+  #   (+token+, +prev_token+, +next_token+, +first_url+, +prev_url+, +current_url+, +next_url+).
+  #   The tokens are opaque cursor strings, not page numbers; +next_token+ is +nil+ on the last page,
+  #   and +prev_token+ and +prev_url+ are always +nil+
+  ContactsListResponse = Struct.new(
+    :data,
+    :pagination,
+    keyword_init: true
+  )
 end
