@@ -1,3 +1,16 @@
+## [2.21.1] - 2026-12-16
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Dependencies
+* Bump webmock from 3.42.0 to 4.1.0 by @dependabot[bot] in https://github.com/mailtrap/mailtrap-ruby/pull/157
+* Bump ruby/setup-ruby from 1.345.0 to 1.347.0 in the actions group by @dependabot[bot] in https://github.com/mailtrap/mailtrap-ruby/pull/155
+* Bump the minor-and-patch group with 2 updates by @dependabot[bot] in https://github.com/mailtrap/mailtrap-ruby/pull/156
+
+
+**Full Changelog**: https://github.com/mailtrap/mailtrap-ruby/compare/v2.21.0...v2.21.1
+
 ## [2.21.0] - 2026-12-07
 
 <!-- Release notes generated using configuration in .github/release.yml at main -->
