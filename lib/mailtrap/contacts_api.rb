@@ -10,6 +10,28 @@ module Mailtrap
     self.supported_options = %i[email fields list_ids subscription_topics]
     self.response_class = Contact
 
+    # Lists the account's contacts, one page at a time. Only the filters you give are sent, and a
+    # contact must match all of them. Pass +pagination[:next_token]+ as +token+, with the same filters
+    # and +per_page+, to get the next page; it is +nil+ on the last page.
+    # @param list_id [Integer, nil] Only contacts in this contact list
+    # @param segment_id [Integer, nil] Only contacts that match this contact segment, unsubscribed ones included
+    # @param status [String, nil] Only contacts with this status (+subscribed+ or +unsubscribed+)
+    # @param email [String, nil] Only contacts whose email contains this value (case-insensitive)
+    # @param per_page [Integer, nil] Number of contacts per page (max 50, default 25)
+    # @param token [String, nil] Cursor from the previous page's +pagination[:next_token]+
+    # @return [ContactsListResponse] The page of contacts and pagination metadata
+    # @!macro api_errors
+    def list(list_id: nil, segment_id: nil, status: nil, email: nil, per_page: nil, token: nil) # rubocop:disable Metrics/ParameterLists
+      query_params = { list_id:, segment_id:, status:, email:, per_page:, token: }.compact
+
+      response = client.get(base_path, query_params)
+
+      ContactsListResponse.new(
+        data: Array(response[:data]).map { |item| build_entity(item, response_class) },
+        pagination: response[:pagination]
+      )
+    end
+
     # Retrieves a specific contact
     # @param contact_id [String] The contact identifier, which can be either a UUID or an email address
     # @return [Contact] Contact object
