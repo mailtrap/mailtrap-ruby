@@ -1,0 +1,23 @@
+examples/contacts_api.rb
+  s_b92d175c2bcad4::t_0281aac9646fb5 104-105
+lib/mailtrap/contact.rb
+  s_b92d175c2bcad4::t_ad1696947c7d3d 40-41,44-46
+lib/mailtrap/contacts_api.rb
+  s_b92d175c2bcad4::t_f515c5941a08a8 15-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6f0b7618861363a28293edbd62ea4486d87c9958",
+  "prompts": {},
+  "sessions": {
+    "s_b92d175c2bcad4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d92439e0-eb1a-4f86-a7b5-0e072ff85f19",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  }
+}
