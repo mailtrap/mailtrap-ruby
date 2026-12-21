@@ -1,0 +1,19 @@
+lib/mailtrap/contact.rb
+  s_a15e15e46e87fa::t_58b9b7da805db6 33-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "59064f922cb66715ffc7ffaa692bd31ff776b280",
+  "prompts": {},
+  "sessions": {
+    "s_a15e15e46e87fa": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c176159b-667e-493a-9e6a-861c72e84d1e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  }
+}
