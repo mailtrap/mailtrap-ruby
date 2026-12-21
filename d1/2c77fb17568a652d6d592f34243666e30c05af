@@ -1,0 +1,43 @@
+README.md
+  h_68ae9308e52348 202
+examples/contact_segments_api.rb
+  h_68ae9308e52348 1-68
+examples/contacts_api.rb
+  h_68ae9308e52348 91-92,93,107
+  s_b92d175c2bcad4::t_acecc555011de0 104-105
+lib/mailtrap.rb
+  h_68ae9308e52348 17
+lib/mailtrap/contact_segment.rb
+  h_68ae9308e52348 1-33
+lib/mailtrap/contact_segments_api.rb
+  h_68ae9308e52348 1-86
+spec/mailtrap/contact_segment_spec.rb
+  h_68ae9308e52348 1-32
+spec/mailtrap/contact_segments_api_spec.rb
+  h_68ae9308e52348 1-234
+lib/mailtrap/contact.rb
+  s_b92d175c2bcad4::t_5d25d9f8e17bd3 40-41,44-46
+lib/mailtrap/contacts_api.rb
+  s_b92d175c2bcad4::t_ed6eb30419f39d 15-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d12c77fb17568a652d6d592f34243666e30c05af",
+  "prompts": {},
+  "humans": {
+    "h_68ae9308e52348": {
+      "author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  },
+  "sessions": {
+    "s_b92d175c2bcad4": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d92439e0-eb1a-4f86-a7b5-0e072ff85f19",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Alex Shchyhol <oleksandr.shchyhol@railsware.com>"
+    }
+  }
+}
