@@ -8,6 +8,119 @@ RSpec.describe Mailtrap::ContactsAPI do
   let(:email) { 'test@example.com' }
   let(:contact_id) { '019706a8-9612-77be-8586-4f26816b467a' }
 
+  describe '#list' do # rubocop:disable RSpec/MultipleMemoizedHelpers
+    let(:next_token) { 'WzE3NDI5MDY5OTkxMjMsIjAxOGRkNWUzLWY2ZDItN2MwMC04ZjliLTAwMDAwMDAwMDAwMiJd' }
+    let(:list_response) do
+      {
+        'data' => [
+          {
+            'id' => '018dd5e3-f6d2-7c00-8f9b-e5c3f2d8a132',
+            'email' => 'john.smith@example.com',
+            'created_at' => 1_742_820_600_230,
+            'updated_at' => 1_742_820_600_230,
+            'list_ids' => [1, 2],
+            'status' => 'subscribed',
+            'fields' => { 'first_name' => 'John', 'last_name' => 'Smith' }
+          },
+          {
+            'id' => '018dd5e3-f6d2-7c00-8f9b-000000000002',
+            'email' => 'jane.doe@example.com',
+            'created_at' => 1_742_906_999_123,
+            'updated_at' => 1_742_906_999_123,
+            'list_ids' => [3],
+            'status' => 'unsubscribed',
+            'fields' => {}
+          }
+        ],
+        'pagination' => {
+          'token' => nil,
+          'prev_token' => nil,
+          'next_token' => next_token,
+          'first_url' => 'https://mailtrap.io/api/contacts?per_page=25',
+          'prev_url' => nil,
+          'current_url' => 'https://mailtrap.io/api/contacts?per_page=25',
+          'next_url' => "https://mailtrap.io/api/contacts?per_page=25&token=#{next_token}"
+        }
+      }
+    end
+
+    def stub_list(query = nil)
+      stub = stub_request(:get, "#{base_url}/contacts")
+      stub = stub.with(query:) if query
+      stub.to_return(status: 200, body: list_response.to_json, headers: { 'Content-Type' => 'application/json' })
+    end
+
+    it 'returns a page of contacts' do
+      stub = stub_list
+
+      response = client.list
+      expect(stub).to have_been_requested
+      expect(response).to be_a(Mailtrap::ContactsListResponse)
+      expect(response.data).to contain_exactly(
+        Mailtrap::Contact.new(
+          id: '018dd5e3-f6d2-7c00-8f9b-e5c3f2d8a132',
+          email: 'john.smith@example.com',
+          created_at: 1_742_820_600_230,
+          updated_at: 1_742_820_600_230,
+          list_ids: [1, 2],
+          status: 'subscribed',
+          fields: { first_name: 'John', last_name: 'Smith' }
+        ),
+        Mailtrap::Contact.new(
+          id: '018dd5e3-f6d2-7c00-8f9b-000000000002',
+          email: 'jane.doe@example.com',
+          created_at: 1_742_906_999_123,
+          updated_at: 1_742_906_999_123,
+          list_ids: [3],
+          status: 'unsubscribed',
+          fields: {}
+        )
+      )
+      expect(response.pagination).to include(token: nil, prev_token: nil, next_token:, prev_url: nil)
+    end
+
+    it 'sends only the filters that are given' do
+      stub = stub_list(segment_id: '12', status: 'subscribed')
+
+      client.list(segment_id: 12, status: 'subscribed')
+      expect(stub).to have_been_requested
+    end
+
+    it 'sends every filter and the cursor of the next page' do
+      stub = stub_list(
+        list_id: '3229',
+        segment_id: '12',
+        status: 'unsubscribed',
+        email: 'john@',
+        per_page: '10',
+        token: next_token
+      )
+
+      response = client.list(
+        list_id: 3229,
+        segment_id: 12,
+        status: 'unsubscribed',
+        email: 'john@',
+        per_page: 10,
+        token: next_token
+      )
+      expect(stub).to have_been_requested
+      expect(response.data.size).to eq(2)
+    end
+
+    it 'raises error when a filter is invalid' do
+      stub_request(:get, "#{base_url}/contacts")
+        .with(query: { status: 'pending' })
+        .to_return(
+          status: 422,
+          body: { 'errors' => { 'status' => ['must be one of: subscribed, unsubscribed'] } }.to_json,
+          headers: { 'Content-Type' => 'application/json' }
+        )
+
+      expect { client.list(status: 'pending') }.to raise_error(Mailtrap::Error, /must be one of/)
+    end
+  end
+
   describe '#get' do
     context 'when contact_id is a UUID' do
       let(:expected_response) do
