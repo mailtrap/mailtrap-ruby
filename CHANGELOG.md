@@ -1,3 +1,19 @@
+## [2.22.0] - 2026-12-30
+
+<!-- Release notes generated using configuration in .github/release.yml at main -->
+
+## What's Changed
+### Changes
+* Add Contact Segments API and contacts listing by @oshchyhol in https://github.com/mailtrap/mailtrap-ruby/pull/158
+### Dependencies
+* Bump yard from 0.9.46 to 0.9.47 in the minor-and-patch group by @dependabot[bot] in https://github.com/mailtrap/mailtrap-ruby/pull/160
+* Bump webmock from 4.1.0 to 5.0.0 by @dependabot[bot] in https://github.com/mailtrap/mailtrap-ruby/pull/162
+* Bump ruby/setup-ruby from 1.347.0 to 1.349.0 in the actions group by @dependabot[bot] in https://github.com/mailtrap/mailtrap-ruby/pull/161
+* Bump webmock from 5.0.0 to 5.1.1 in the minor-and-patch group by @dependabot[bot] in https://github.com/mailtrap/mailtrap-ruby/pull/163
+
+
+**Full Changelog**: https://github.com/mailtrap/mailtrap-ruby/compare/v2.21.1...v2.22.0
+
 ## [2.21.1] - 2026-12-16
 
 <!-- Release notes generated using configuration in .github/release.yml at main -->
